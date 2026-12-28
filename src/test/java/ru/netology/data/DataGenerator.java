@@ -23,5 +23,8 @@ public class DataGenerator {
             Faker faker = new Faker(new Locale("ru"));
             return new UserInfo(faker.name().username(), faker.internet().password());
         }
+        public static String getSecondCardNumber() {
+            return "5559 0000 0000 0002";
+        }
     }
 }

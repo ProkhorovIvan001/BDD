@@ -4,6 +4,7 @@ import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.chrome.ChromeOptions;
+import ru.netology.data.DataGenerator;
 import ru.netology.page.DashboardPage;
 import ru.netology.page.TransferPage;
 
@@ -15,8 +16,6 @@ import static com.codeborne.selenide.Selenide.open;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MoneyTransferTest {
-
-    private static final String SECOND_CARD = "5559 0000 0000 0002";
 
     @BeforeEach
     void setUp() {
@@ -51,7 +50,7 @@ public class MoneyTransferTest {
 
         dashboard.openTransferPage(0);
         TransferPage transferPage = new TransferPage();
-        transferPage.transfer(amount, SECOND_CARD);
+        transferPage.transfer(amount, DataGenerator.Registration.getSecondCardNumber());
 
         dashboard = new DashboardPage();
         int firstBalanceAfter = dashboard.getCardBalance(0);
